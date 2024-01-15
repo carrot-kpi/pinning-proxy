@@ -1,0 +1,30 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "include": ["./src/**/*"],
+    "exclude": ["node_modules"],
+    "compilerOptions": {
+        "outDir": "./build",
+        "rootDir": "./src",
+        "target": "esnext",
+        "module": "esnext",
+        "useDefineForClassFields": true,
+        "lib": ["dom", "esnext"],
+        "strict": true,
+        "alwaysStrict": true,
+        "strictNullChecks": true,
+        "noUnusedLocals": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "noImplicitReturns": true,
+        "moduleResolution": "node",
+        "resolveJsonModule": true,
+        "allowSyntheticDefaultImports": true,
+        "declaration": false,
+        "emitDeclarationOnly": false,
+        "declarationMap": false,
+        "skipLibCheck": true,
+        "verbatimModuleSyntax": true,
+        "esModuleInterop": true
+    }
+}
