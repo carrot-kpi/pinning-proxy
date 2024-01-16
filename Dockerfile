@@ -1,16 +1,22 @@
-FROM oven/bun:slim
+FROM node:lts-alpine
 
-COPY package.json package.json
-RUN bun install --production
+ENV DOCKER=true
+RUN npm i -g pnpm
 
-COPY src/ src/
-COPY rollup.config.mjs rollup.config.mjs
-COPY tsconfig.json tsconfig.json
-RUN NODE_ENV=production bun run build
+WORKDIR /app
+COPY package.json pnpm-lock.yaml /app/
+COPY scripts/ /app/scripts/
+RUN pnpm install --frozen-lockfile
 
-RUN addgroup --system --gid 1001 runners
-RUN adduser --system --uid 1001 runner
-USER runner
+COPY rollup.config.mjs tsconfig.json /app/
+COPY src/ /app/src/
+RUN pnpm build
+
+RUN pnpm prune --prod
+
+RUN addgroup -S pinning-proxy-runners
+RUN adduser -S -G pinning-proxy-runners pinning-proxy-runner
+USER pinning-proxy-runner
 
 ARG HOST
 ENV HOST=$HOST
@@ -30,4 +36,5 @@ ENV IPFS_CLUSTER_BASE_URL=$IPFS_CLUSTER_BASE_URL
 ARG IPFS_CLUSTER_AUTH_CREDENTIALS
 ENV IPFS_CLUSTER_AUTH_CREDENTIALS=$IPFS_CLUSTER_AUTH_CREDENTIALS
 
-CMD bun build/index.js
+EXPOSE $PORT
+ENTRYPOINT ["node", "build/index.js"]

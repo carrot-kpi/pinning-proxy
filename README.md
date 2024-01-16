@@ -25,8 +25,7 @@ authentication scheme with signature replay protection.
 
 ## Tech used
 
-The server is developed in Typescript using `hapi` and runs on Bun. The plugins
-used are:
+The server is developed in Typescript using `hapi`. The plugins used are:
 
 - `boom`: used to easily handle error responses.
 - `inert`, `vision` and `swagger`: used to serve a static OpenAPI documentation
@@ -36,10 +35,11 @@ Additionally, request validation is performed using `joi`.
 
 ## Testing the server
 
-Start by installing the dependencies using `bun`. From the root of the monorepo:
+Start by installing the dependencies using `pnpm`. From the root of the
+monorepo:
 
 ```
-bun install
+pnpm install
 ```
 
 Once the dependencies are installed, create a `.env` file at the root of this
@@ -88,7 +88,7 @@ At this point you can go ahead and start the server using with the following
 command launched from the server package's root:
 
 ```
-bun run start
+pnpm start
 ```
 
 Keep in mind that no automatic restart of the server's code on changes has been
@@ -106,5 +106,5 @@ To build a Docker image of the service, run the following command from the root
 of the monorepo.
 
 ```
-docker build . -f packages/pinning-proxy/Dockerfile
+docker build .
 ```

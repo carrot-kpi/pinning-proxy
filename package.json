@@ -9,13 +9,13 @@
     "types": "./build/index.d.ts",
     "description": "A reverse proxy service to authenticate users and let them upload data to Carrot IPFS nodes.",
     "scripts": {
-        "prepare": "husky install",
+        "prepare": "node ./scripts/prepare.mjs",
         "commitlint": "commitlint -e",
         "lint": "eslint --ext .tsx,.ts ./src && prettier --check './**/*.{json,md}'",
         "format": "eslint --fix --ext .tsx,.ts,.js ./ && prettier --write './**/*.{json,md}'",
         "clean": "rimraf ./build",
-        "build": "bun run clean && rollup -c rollup.config.mjs",
-        "start": "bun run build && node build/index.js"
+        "build": "pnpm clean && NODE_ENV=production rollup -c rollup.config.mjs",
+        "start": "pnpm build && node build/index.js"
     },
     "devDependencies": {
         "@commitlint/cli": "^17.1.2",
