@@ -10,7 +10,7 @@ RUN pnpm install --frozen-lockfile
 
 COPY rollup.config.mjs tsconfig.json /app/
 COPY src/ /app/src/
-RUN pnpm build
+RUN NODE_ENV=production pnpm build
 
 RUN pnpm prune --prod
 

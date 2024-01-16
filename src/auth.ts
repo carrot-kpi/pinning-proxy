@@ -18,16 +18,16 @@ export const getAuthenticationScheme = ({
 
             if (!authorization)
                 return h.unauthenticated(
-                    new Error("Missing Authorization header")
+                    new Error("Missing Authorization header"),
                 );
 
             if (
                 !authorization.match(
-                    /^Bearer [0-9a-zA-Z]*\.[0-9a-zA-Z]*\.[0-9a-zA-Z-_]*$/
+                    /^Bearer [0-9a-zA-Z]*\.[0-9a-zA-Z]*\.[0-9a-zA-Z-_]*$/,
                 )
             )
                 return h.unauthenticated(
-                    new Error("Malformed Authorization header")
+                    new Error("Malformed Authorization header"),
                 );
 
             const jwt = authorization.split(" ")[1];

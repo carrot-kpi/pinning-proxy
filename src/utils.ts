@@ -23,7 +23,7 @@ export const getIPFSClusterAuthToken = async ({
         method: "POST",
         headers: {
             Authorization: `Basic ${Buffer.from(credentials).toString(
-                "base64"
+                "base64",
             )}`,
         },
     });

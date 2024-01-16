@@ -33,10 +33,10 @@ export const initializeDatabase = async ({
 
             console.log(`creating database ${database}`);
             await postgresDatabaseClient.query(
-                `CREATE DATABASE "${database}";`
+                `CREATE DATABASE "${database}";`,
             );
             await postgresDatabaseClient.query(
-                `GRANT ALL PRIVILEGES ON DATABASE "${database}" TO "${username}";`
+                `GRANT ALL PRIVILEGES ON DATABASE "${database}" TO "${username}";`,
             );
 
             newClient = new Client({ connectionString });
@@ -50,7 +50,7 @@ export const initializeDatabase = async ({
     await newClient.query(
         `CREATE TABLE IF NOT EXISTS nonces (address VARCHAR(42) PRIMARY KEY, value VARCHAR(${
             NONCE_LENGTH_BYTES * 2
-        }))`
+        }))`,
     );
 
     return newClient;
@@ -70,7 +70,7 @@ export const updateOrInsertNonce = async ({
     const nonce = randomBytes(NONCE_LENGTH_BYTES).toString("hex");
     await client.query(
         "INSERT INTO nonces (address, value) VALUES ($1, $2) ON CONFLICT (address) DO UPDATE SET value = EXCLUDED.value",
-        [address, nonce]
+        [address, nonce],
     );
     return nonce;
 };
@@ -88,7 +88,7 @@ export const getNonce = async ({
         throw new Error(`Invalid address ${address} given`);
     const result = await client.query(
         "SELECT value FROM nonces WHERE address = $1",
-        [address]
+        [address],
     );
     const nonce = result.rows[0]?.value;
     if (!nonce) throw new Error(`No nonce value found for address ${address}`);

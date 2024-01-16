@@ -30,7 +30,7 @@ export const getLoginMessageRoute = ({
                                 "message to sign in order to authenticate.",
                             schema: object({
                                 message: string().label(
-                                    "The login message with the baked in nonce."
+                                    "The login message with the baked in nonce.",
                                 ),
                             }).required(),
                         },
@@ -52,7 +52,7 @@ export const getLoginMessageRoute = ({
                         .required()
                         .regex(/0x[a-fA-F0-9]{40}/)
                         .description(
-                            "The address for which to generate the login message."
+                            "The address for which to generate the login message.",
                         ),
                 }),
             },
@@ -71,7 +71,7 @@ export const getLoginMessageRoute = ({
             } catch (error) {
                 request.logger.error(
                     error,
-                    `Could not update or insert nonce for address ${checksummedAddress}`
+                    `Could not update or insert nonce for address ${checksummedAddress}`,
                 );
                 return internal("could not update or create nonce");
             }

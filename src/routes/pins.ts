@@ -29,7 +29,7 @@ export const getPinsRoute = ({
                             description: "The data was successfully stored.",
                             schema: object({
                                 cid: string().label(
-                                    "The cid for the stored data."
+                                    "The cid for the stored data.",
                                 ),
                             }).required(),
                         },
@@ -50,7 +50,7 @@ export const getPinsRoute = ({
                     authorization: string()
                         .required()
                         .regex(
-                            /^Bearer [0-9a-zA-Z]*\.[0-9a-zA-Z]*\.[0-9a-zA-Z-_]*$/
+                            /^Bearer [0-9a-zA-Z]*\.[0-9a-zA-Z]*\.[0-9a-zA-Z-_]*$/,
                         ),
                 }).unknown(),
                 payload: object({
@@ -71,7 +71,7 @@ export const getPinsRoute = ({
             } catch (error) {
                 request.logger.error(
                     error,
-                    "Could not authenticate to IPFS cluster"
+                    "Could not authenticate to IPFS cluster",
                 );
                 return badGateway("Could not upload file");
             }

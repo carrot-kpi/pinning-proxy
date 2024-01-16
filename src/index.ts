@@ -85,7 +85,7 @@ const start = async () => {
 
     server.auth.scheme(
         "jwt",
-        getAuthenticationScheme({ jwtSecretKey: JWT_SECRET })
+        getAuthenticationScheme({ jwtSecretKey: JWT_SECRET }),
     );
     server.auth.strategy("jwt", "jwt");
     server.auth.default("jwt");
@@ -96,7 +96,7 @@ const start = async () => {
         getPinsRoute({
             ipfsClusterBaseURL: IPFS_CLUSTER_BASE_URL,
             ipfsClusterCredentials: IPFS_CLUSTER_AUTH_CREDENTIALS,
-        })
+        }),
     );
 
     try {

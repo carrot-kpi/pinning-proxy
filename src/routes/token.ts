@@ -50,14 +50,14 @@ export const getTokenRoute = ({
                         .required()
                         .regex(/0x[a-fA-F0-9]{40}/)
                         .description(
-                            "The address of the account which signed the login message."
+                            "The address of the account which signed the login message.",
                         ),
                     signature: string()
                         .required()
                         .regex(/0x[a-fA-F0-9]+/)
                         .description(
                             "A signed message that proves the user owns the address being authenticated. " +
-                                "The signed message must be retrieved using the login message API."
+                                "The signed message must be retrieved using the login message API.",
                         ),
                 }),
             },
@@ -80,10 +80,10 @@ export const getTokenRoute = ({
             } catch (error) {
                 request.logger.error(
                     error,
-                    `Could not get nonce for address ${checksummedAddress}`
+                    `Could not get nonce for address ${checksummedAddress}`,
                 );
                 return badRequest(
-                    `Could not get nonce for address ${checksummedAddress}`
+                    `Could not get nonce for address ${checksummedAddress}`,
                 );
             }
 
@@ -117,7 +117,7 @@ export const getTokenRoute = ({
             } catch (error) {
                 request.logger.error(
                     error,
-                    "Error while deleting nonce from database"
+                    "Error while deleting nonce from database",
                 );
                 return internal("Error while generating JWT");
             }
